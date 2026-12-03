@@ -8,7 +8,8 @@ import attrs from '../wp/home/attrs.json';
 
 const start = body.indexOf('<main');
 const end = body.indexOf('</main>') + '</main>'.length;
-const before = body.slice(0, start);
+// drop Avada's empty fallback slide (renders <img src="http://Array">)
+const before = body.slice(0, start).replace(/<div id="fallback-slide">[\s\S]*?<\/div>/, '');
 const after = body.slice(end);
 ---
 <WpShell attrs={attrs} head={head} before={before} after={after}>
