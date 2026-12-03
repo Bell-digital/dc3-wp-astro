@@ -1,0 +1,65 @@
+/* Site-wide fixes layered on top of the Avada snapshot CSS. */
+
+/* Header: keep the main menu on one row on desktop.
+   The menu column was a fixed 1/2 width and the button column 1/3, so the six
+   menu items wrapped. Let the menu column take the free space instead. */
+@media (min-width: 1100px) {
+  .fusion-tb-header .fusion-builder-row:has(> .fusion-layout-column nav.avada-main-menu) {
+    flex-wrap: nowrap !important;
+  }
+  .fusion-tb-header .fusion-layout-column:has(+ .fusion-layout-column nav.avada-main-menu) {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    margin-left: clamp(0px, calc((100vw - 1100px) * 0.15), 72px) !important;
+  }
+  .fusion-tb-header .fusion-layout-column:has(nav.avada-main-menu) {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0;
+  }
+  .fusion-tb-header .fusion-layout-column:has(nav.avada-main-menu) > .fusion-column-wrapper {
+    margin-left: 24px !important;
+    margin-right: 0 !important;
+  }
+  .fusion-tb-header .fusion-layout-column:has(nav.avada-main-menu) + .fusion-layout-column {
+    flex: 0 0 auto !important;
+    width: auto !important;
+  }
+  .fusion-tb-header .fusion-layout-column:has(nav.avada-main-menu) + .fusion-layout-column > .fusion-column-wrapper {
+    flex-wrap: nowrap !important;
+    gap: 16px;
+    width: max-content !important;
+    margin: 0 clamp(12px, calc((100vw - 1100px) * 0.35), 72px) 0 24px !important;
+  }
+  .fusion-tb-header .fusion-layout-column:has(nav.avada-main-menu) + .fusion-layout-column > .fusion-column-wrapper > * {
+    flex: 0 0 auto !important;
+    width: auto !important;
+  }
+  .fusion-tb-header .fusion-layout-column:has(nav.avada-main-menu) + .fusion-layout-column .fusion-button,
+  .fusion-tb-header .fusion-layout-column:has(nav.avada-main-menu) + .fusion-layout-column .fusion-button-text {
+    white-space: nowrap !important;
+  }
+  .fusion-tb-header nav.avada-main-menu ul.awb-menu__main-ul {
+    flex-wrap: nowrap !important;
+  }
+  .fusion-tb-header nav.avada-main-menu ul.awb-menu__main-ul > li {
+    white-space: nowrap;
+  }
+  .fusion-tb-header nav.avada-main-menu ul.awb-menu__main-ul > li ul {
+    white-space: normal;
+  }
+}
+@media (min-width: 1100px) and (max-width: 1439px) {
+  .fusion-tb-header nav.avada-main-menu ul.awb-menu__main-ul > li + li { margin-left: 2px !important; }
+  .fusion-tb-header nav.avada-main-menu ul.awb-menu__main-ul > li > a,
+  .fusion-tb-header nav.avada-main-menu ul.awb-menu__main-ul > li > a .menu-text { font-size: 16px !important; }
+  .fusion-tb-header .fusion-layout-column:has(nav.avada-main-menu) + .fusion-layout-column > .fusion-column-wrapper { gap: 10px; }
+  .fusion-tb-header .fusion-layout-column:has(nav.avada-main-menu) + .fusion-layout-column .fusion-button { padding-left: 16px !important; padding-right: 16px !important; }
+}
+@media (min-width: 1100px) and (max-width: 1199px) {
+  .fusion-tb-header nav.avada-main-menu ul.awb-menu__main-ul > li > a,
+  .fusion-tb-header nav.avada-main-menu ul.awb-menu__main-ul > li > a .menu-text { font-size: 15px !important; }
+  .fusion-tb-header .fusion-layout-column:has(nav.avada-main-menu) > .fusion-column-wrapper { margin-left: 16px !important; }
+  .fusion-tb-header .fusion-layout-column:has(nav.avada-main-menu) + .fusion-layout-column > .fusion-column-wrapper { gap: 8px; margin-left: 16px !important; }
+  .fusion-tb-header .fusion-layout-column:has(nav.avada-main-menu) + .fusion-layout-column .fusion-button { padding-left: 12px !important; padding-right: 12px !important; }
+}
