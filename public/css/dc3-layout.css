@@ -1,0 +1,192 @@
+/* DC3 brand refresh: layout for page groups that still use the Avada snapshot markup.
+   Only presentation changes; text and images come from the snapshot untouched.
+   Groups are set on <body> by src/layouts/WpPage.astro (dc3-refresh + dc3-g-*). */
+
+/* ---------- shared: sections ---------- */
+.dc3-refresh #main { padding-top: 0 !important; padding-bottom: 0 !important; }
+.dc3-refresh #main .post-content > .fusion-fullwidth:not(.fusion-bg-parallax + *) {
+  --awb-padding-top: 72px !important;
+  --awb-padding-bottom: 72px !important;
+  --awb-margin-top: 0px !important;
+  --awb-margin-bottom: 0px !important;
+}
+.dc3-refresh #main .post-content > .fusion-fullwidth:not(.fusion-bg-parallax + *)[style*="--awb-background-color:var(--awb-color3)"] {
+  --awb-background-color: var(--dc3-ghost) !important;
+}
+
+/* ---------- shared: hero (first full-width section with the background image) ---------- */
+.dc3-refresh #main .post-content > .fusion-bg-parallax + .fusion-fullwidth {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(300px, 38vh, 420px);
+  display: flex;
+  align-items: center;
+  --awb-padding-top: 64px !important;
+  --awb-padding-bottom: 64px !important;
+  --awb-margin-bottom: 0px !important;
+}
+.dc3-refresh #main .post-content > .fusion-bg-parallax + .fusion-fullwidth::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(3,30,55,.92) 0%, rgba(3,40,72,.80) 45%, rgba(3,40,72,.45) 100%);
+}
+.dc3-refresh #main .post-content > .fusion-bg-parallax + .fusion-fullwidth > * { position: relative; z-index: 1; }
+.dc3-refresh #main .post-content > .fusion-bg-parallax + .fusion-fullwidth .fusion-title { --awb-margin-top: 0px !important; --awb-margin-bottom: 18px !important; }
+.dc3-refresh #main .post-content > .fusion-bg-parallax + .fusion-fullwidth .fusion-title::before {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--dc3-gradient);
+  margin-bottom: 20px;
+}
+.dc3-refresh #main .post-content > .fusion-bg-parallax + .fusion-fullwidth h1 {
+  color: #fff !important;
+  font-weight: 900 !important;
+  font-size: clamp(36px, 4.6vw, 60px) !important;
+  line-height: 1.04 !important;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  max-width: 20ch;
+}
+.dc3-refresh #main .post-content > .fusion-bg-parallax + .fusion-fullwidth h1 b { font-weight: 900; }
+.dc3-refresh #main .post-content > .fusion-bg-parallax + .fusion-fullwidth .fusion-text p {
+  color: #7fd8ec !important;
+  font-weight: 600;
+  font-size: clamp(18px, 1.8vw, 22px) !important;
+  line-height: 1.4;
+  max-width: 60ch;
+}
+
+/* ---------- shared: type ---------- */
+.dc3-refresh #main .post-content > .fusion-fullwidth:not(.fusion-bg-parallax + *) .fusion-text:not([style*="--awb-text-color:#4cc1d9"]) p,
+.dc3-refresh #main .post-content > .fusion-fullwidth:not(.fusion-bg-parallax + *) .fusion-text li {
+  font-size: 17px !important;
+  line-height: 1.6 !important;
+  color: var(--dc3-muted);
+}
+.dc3-refresh #main .post-content > .fusion-fullwidth:not(.fusion-bg-parallax + *) .fusion-text h3 {
+  color: var(--dc3-navy) !important;
+  font-weight: 700 !important;
+  font-size: clamp(24px, 2.4vw, 30px) !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0;
+}
+.dc3-refresh #main .post-content > .fusion-fullwidth:not(.fusion-bg-parallax + *) .fusion-title h2,
+.dc3-refresh #main .post-content > .fusion-fullwidth:not(.fusion-bg-parallax + *) .fusion-title h1 {
+  color: var(--dc3-navy) !important;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  font-weight: 900 !important;
+  font-size: clamp(30px, 3.4vw, 42px) !important;
+  line-height: 1.1 !important;
+}
+/* small cyan labels such as "FEATURES:" become eyebrow labels */
+.dc3-refresh #main .fusion-text[style*="--awb-text-color:#4cc1d9"] p {
+  color: #0f8fab !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.dc3-refresh #main .fusion-separator .fusion-separator-border {
+  border-color: var(--dc3-cyan) !important;
+}
+
+/* accent bar on intro columns */
+.dc3-refresh #main .fusion-layout-column[style*="--awb-border-left:5px"] {
+  --awb-border-color: var(--dc3-cyan) !important;
+  --awb-border-left: 4px !important;
+}
+
+/* ---------- shared: check lists ---------- */
+.dc3-refresh #main .fusion-checklist {
+  --awb-iconcolor: var(--dc3-cyan) !important;
+}
+.dc3-refresh #main .fusion-checklist .fusion-li-item { margin-bottom: 6px; }
+.dc3-refresh #main .fusion-checklist .fusion-li-item-content,
+.dc3-refresh #main .fusion-checklist .fusion-li-item-content p {
+  font-size: 17px !important;
+  line-height: 1.5 !important;
+  color: var(--dc3-ink) !important;
+}
+.dc3-refresh #main .fusion-checklist .fusion-li-item-content strong { color: var(--dc3-navy); }
+
+/* ---------- shared: images ---------- */
+.dc3-refresh #main .post-content > .fusion-fullwidth:not(.fusion-bg-parallax + *) .fusion-imageframe img[src*=".jp"] {
+  border-radius: 8px;
+  box-shadow: var(--dc3-shadow);
+}
+
+/* ---------- shared: buttons ---------- */
+.dc3-refresh #main .post-content .fusion-button {
+  background: var(--dc3-cyan) !important;
+  border-color: var(--dc3-cyan) !important;
+  min-height: 48px;
+  padding: 12px 28px !important;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.dc3-refresh #main .post-content .fusion-button,
+.dc3-refresh #main .post-content .fusion-button .fusion-button-text { color: #fff !important; }
+.dc3-refresh #main .post-content .fusion-button:hover { background: var(--dc3-navy) !important; border-color: var(--dc3-navy) !important; }
+
+/* ---------- shared: FAQ accordions ---------- */
+.dc3-refresh #main .fusion-accordian .fusion-panel {
+  background: #fff;
+  border: 1px solid rgba(171,171,171,.35) !important;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  padding: 6px 20px;
+  box-shadow: 0 1px 2px rgba(3,65,115,.05);
+}
+.dc3-refresh #main .fusion-accordian .panel-title a { padding: 10px 0 !important; }
+.dc3-refresh #main .fusion-accordian .fusion-toggle-heading {
+  color: var(--dc3-navy) !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+}
+.dc3-refresh #main .fusion-accordian .fusion-toggle-icon-wrapper i,
+.dc3-refresh #main .fusion-accordian .fusion-toggle-icon-wrapper {
+  background-color: var(--dc3-cyan) !important;
+  border-color: var(--dc3-cyan) !important;
+  color: #fff !important;
+  border-radius: 4px;
+}
+.dc3-refresh #main .fusion-accordian .panel-body,
+.dc3-refresh #main .fusion-accordian .panel-body p { font-size: 16px !important; line-height: 1.6 !important; color: var(--dc3-muted) !important; }
+
+/* ---------- shared: closing call-to-action band (last section with a centered heading and a button) ---------- */
+.dc3-refresh #main .post-content > .fusion-fullwidth:last-child:has(.fusion-button):has(:is(h2, h3)[style*="center"], .fusion-title-center, .title-heading-center) {
+  --awb-background-color: var(--dc3-navy) !important;
+  background-color: var(--dc3-navy) !important;
+  background-image: none !important;
+}
+.dc3-refresh #main .post-content > .fusion-fullwidth:last-child:has(.fusion-button):has(:is(h2, h3)[style*="center"], .fusion-title-center, .title-heading-center) :is(h1, h2, h3, p) {
+  color: #fff !important;
+}
+.dc3-refresh #main .post-content > .fusion-fullwidth:last-child:has(.fusion-button):has(:is(h2, h3)[style*="center"], .fusion-title-center, .title-heading-center) :is(h1, h2, h3) {
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  font-weight: 900 !important;
+  font-size: clamp(28px, 3vw, 40px) !important;
+}
+
+@media (max-width: 800px) {
+  .dc3-refresh #main .post-content > .fusion-bg-parallax + .fusion-fullwidth {
+    --awb-padding-left: 20px !important;
+    --awb-padding-right: 20px !important;
+    min-height: 0;
+  }
+  .dc3-refresh #main .post-content > .fusion-fullwidth:not(.fusion-bg-parallax + *) {
+    --awb-padding-top: 48px !important;
+    --awb-padding-bottom: 48px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dc3-refresh #main .fusion-animated { animation: none !important; opacity: 1 !important; visibility: visible !important; }
+}

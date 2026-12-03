@@ -7,8 +7,16 @@ interface Props {
   body: string;
 }
 const { attrs, head, body } = Astro.props;
+
+// Page groups for the DC3 brand refresh (styles in public/css/dc3-layout.css).
+const path = Astro.url.pathname;
+const PRODUCTS = ['/intelligent-pump-controllers/', '/mirador-system/', '/product-vista/', '/products-services/dc-batch/',
+  '/products-services/product-mirador-variable-speed/', '/products-services/vista-flush-control-system/',
+  '/tank-level-monitoring/', '/smart-systems/', '/dc3-portal/'];
+const group = PRODUCTS.includes(path) ? 'dc3-g-product' : '';
+const bodyAttrs = group ? { ...attrs.body, class: `${attrs.body.class ?? ''} dc3-refresh ${group}`.trim() } : attrs.body;
 ---
 <html {...attrs.html}>
-  <head><Fragment set:html={head} /><link rel="stylesheet" href="/css/dc3-brand.css" /><link rel="stylesheet" href="/css/dc3-fixes.css" /></head>
-  <body {...attrs.body}><Fragment set:html={body} /></body>
+  <head><Fragment set:html={head} /><link rel="stylesheet" href="/css/dc3-brand.css" /><link rel="stylesheet" href="/css/dc3-fixes.css" /><link rel="stylesheet" href="/css/dc3-layout.css" /></head>
+  <body {...bodyAttrs}><Fragment set:html={body} /></body>
 </html>
