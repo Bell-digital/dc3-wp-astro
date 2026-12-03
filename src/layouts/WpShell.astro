@@ -10,7 +10,7 @@ interface Props {
 const { attrs, head, before, after } = Astro.props;
 ---
 <html {...attrs.html}>
-  <head><Fragment set:html={head} /><link rel="stylesheet" href="/css/dc3-fixes.css" /><slot name="head" /></head>
+  <head><Fragment set:html={head} /><link rel="stylesheet" href="/css/dc3-brand.css" /><link rel="stylesheet" href="/css/dc3-fixes.css" /><slot name="head" /></head>
   <body {...attrs.body}>
     <Fragment set:html={before} />
     <slot />

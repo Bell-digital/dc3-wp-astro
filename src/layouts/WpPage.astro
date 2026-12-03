@@ -9,6 +9,6 @@ interface Props {
 const { attrs, head, body } = Astro.props;
 ---
 <html {...attrs.html}>
-  <head><Fragment set:html={head} /><link rel="stylesheet" href="/css/dc3-fixes.css" /></head>
+  <head><Fragment set:html={head} /><link rel="stylesheet" href="/css/dc3-brand.css" /><link rel="stylesheet" href="/css/dc3-fixes.css" /></head>
   <body {...attrs.body}><Fragment set:html={body} /></body>
 </html>

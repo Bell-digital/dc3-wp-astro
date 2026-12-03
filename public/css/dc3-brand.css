@@ -1,0 +1,110 @@
+/* DC3 brand layer for every page (DC3 Control Design System).
+   Loaded after the Avada snapshot CSS. Changes fonts and colors only;
+   page-specific layout lives in each page's own component. */
+
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/source-sans-3-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 600; font-display: swap; src: url(/fonts/source-sans-3-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/source-sans-3-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 900; font-display: swap; src: url(/fonts/source-sans-3-latin-900-normal.woff2) format("woff2"); }
+
+:root {
+  --dc3-navy: #034173;
+  --dc3-cyan: #15AECE;
+  --dc3-ghost: #F5F6F7;
+  --dc3-gray: #ABABAB;
+  --dc3-ink: #1a1f24;
+  --dc3-muted: #4b5560;
+  --dc3-font: "Source Sans 3", "Source Sans Pro", "Segoe UI", Roboto, Arial, sans-serif;
+  --dc3-gradient: linear-gradient(90deg, #15AECE 0%, #034173 100%);
+  --dc3-shadow: 0 1px 2px rgba(3,65,115,.06), 0 4px 16px rgba(3,65,115,.08);
+
+  /* Avada global palette -> DC3 palette */
+  --awb-color3: #F5F6F7; --awb-color3-h: 210; --awb-color3-s: 11%; --awb-color3-l: 96%;
+  --awb-color4: #15AECE; --awb-color4-h: 191; --awb-color4-s: 82%; --awb-color4-l: 44%;
+  --awb-color5: #15AECE; --awb-color5-h: 191; --awb-color5-s: 82%; --awb-color5-l: 44%;
+  --awb-color6: #4b5560; --awb-color6-h: 211; --awb-color6-s: 12%; --awb-color6-l: 33%;
+  --awb-color8: #1a1f24; --awb-color8-h: 210; --awb-color8-s: 16%; --awb-color8-l: 12%;
+  --awb-typography5-font-family: var(--dc3-font);
+
+  /* headings and post titles in navy */
+  --h1_typography-color: var(--dc3-navy);
+  --h2_typography-color: var(--dc3-navy);
+  --h3_typography-color: var(--dc3-navy);
+  --h4_typography-color: var(--dc3-navy);
+  --h5_typography-color: var(--dc3-navy);
+  --h6_typography-color: var(--dc3-navy);
+  --post_title_typography-color: var(--dc3-navy);
+}
+
+/* One font everywhere (Avada set Inter inline on many elements). Icon fonts are left alone. */
+body,
+body :is(p, li, a, span, div, h1, h2, h3, h4, h5, h6, label, input, textarea, select, button, td, th, strong, b, em, small, blockquote, figcaption, nav, ul, ol):not([class*="fa-"]):not([class*="awb-icon"]):not([class*="fusion-icon"]):not([class*="icon-"]):not(.fa):not(.fas):not(.far):not(.fab) {
+  font-family: var(--dc3-font) !important;
+}
+
+/* Heading text that Avada colored near-black -> navy (white/cyan headings on dark or colored bands are untouched). */
+#main .fusion-post-title,
+#main .fusion-post-title a,
+#main .entry-title,
+#main .entry-title a {
+  color: var(--dc3-navy);
+}
+
+/* Links in running text */
+#main .post-content p a:not(.fusion-button),
+#main .fusion-text a:not(.fusion-button) {
+  color: #0f8fab;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+#main .post-content p a:not(.fusion-button):hover,
+#main .fusion-text a:not(.fusion-button):hover { color: var(--dc3-navy); }
+
+/* Buttons: brand font, weight and radius */
+.fusion-button {
+  font-family: var(--dc3-font) !important;
+  font-weight: 700 !important;
+  letter-spacing: .02em !important;
+  border-radius: 6px !important;
+}
+#main .fusion-button { font-size: 16px !important; }
+
+/* Form fields */
+#main .gform_wrapper :is(input[type=text], input[type=email], input[type=tel], input[type=number], input[type=url], textarea, select) {
+  border: 1px solid rgba(3,65,115,.25) !important;
+  border-radius: 6px !important;
+  font-size: 16px !important;
+}
+#main .gform_wrapper :is(input, textarea, select):focus {
+  outline: 3px solid rgba(21,174,206,.35) !important;
+  border-color: var(--dc3-cyan) !important;
+}
+#main .gform_wrapper .gfield_label { color: var(--dc3-navy) !important; font-weight: 700 !important; }
+
+/* Keyboard focus */
+a:focus-visible, button:focus-visible, .fusion-button:focus-visible {
+  outline: 3px solid var(--dc3-cyan);
+  outline-offset: 3px;
+}
+
+/* Header menu text in navy */
+.fusion-tb-header nav.avada-main-menu ul.awb-menu__main-ul > li > a { color: var(--dc3-navy) !important; }
+.fusion-tb-header nav.avada-main-menu ul.awb-menu__main-ul > li:is(:hover, .current-menu-item, .current-menu-ancestor, .current-menu-parent) > a { color: var(--dc3-cyan) !important; }
+
+/* Form submit buttons (Gravity Forms markup) */
+#main .gform_wrapper .gform_footer :is(input[type=submit], button),
+#main .gform_wrapper .gform_button {
+  background: var(--dc3-cyan) !important;
+  border: 2px solid var(--dc3-cyan) !important;
+  color: #fff !important;
+  font-family: var(--dc3-font) !important;
+  font-weight: 700 !important;
+  font-size: 16px !important;
+  letter-spacing: .02em;
+  border-radius: 6px !important;
+  padding: 12px 28px !important;
+  min-height: 48px;
+  cursor: pointer;
+}
+#main .gform_wrapper .gform_footer :is(input[type=submit], button):hover,
+#main .gform_wrapper .gform_button:hover { background: #1195b1 !important; border-color: #1195b1 !important; }
