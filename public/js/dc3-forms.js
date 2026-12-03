@@ -123,6 +123,8 @@
         conf.firstChild.textContent = CONFIRMATION;
         wrap.parentNode.replaceChild(conf, wrap);
         if (window.gtag) window.gtag('event', 'generate_lead', { form_id: formId, page_path: location.pathname });
+        // Toolkit form: WordPress sent people to the download page after submitting.
+        if (formId === '2') setTimeout(function () { location.href = '/toolkit-gated/'; }, 400);
       }).catch(function () {
         if (btn) btn.disabled = false;
         var msg = form.querySelector('.dc3-form-error');

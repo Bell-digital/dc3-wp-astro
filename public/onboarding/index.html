@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IoT Device Onboarding</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-content">
+        <h1>IoT Device Onboarding</h1>
+        <p class="subtitle">Tank Level Sensors &amp; Pump Controllers</p>
+      </div>
+      <div class="submission-counter" id="submissionCounter">
+        <span class="counter-label">Entries submitted:</span>
+        <span class="counter-value" id="counterValue">0</span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="form-wrapper">
+        <!-- Onboarding Form -->
+        <form id="onboardingForm" class="onboarding-form">
+          
+          <!-- Submitter Information Section -->
+          <section class="form-section">
+            <h2 class="section-title">Submitter Information</h2>
+
+            <div class="form-group">
+              <label for="submittedBy" class="form-label">Submitted By <span class="required">*</span></label>
+              <input type="text" id="submittedBy" name="submittedBy" class="form-control" required placeholder="Enter your name">
+              <span class="error-message" id="submittedByError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="submitterPhone" class="form-label">Phone Number</label>
+              <input type="tel" id="submitterPhone" name="submitterPhone" class="form-control" placeholder="Enter phone number">
+            </div>
+
+            <div class="form-group">
+              <label for="submitterEmail" class="form-label">Email</label>
+              <input type="email" id="submitterEmail" name="submitterEmail" class="form-control" placeholder="Enter email address">
+            </div>
+          </section>
+
+          <!-- Basic Information Section -->
+          <section class="form-section">
+            <h2 class="section-title">Basic Information</h2>
+
+            <div class="form-group">
+              <label for="date" class="form-label">Date <span class="required">*</span></label>
+              <input type="date" id="date" name="date" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+              <label for="systemType" class="form-label">System Type <span class="required">*</span></label>
+              <select id="systemType" name="systemType" class="form-control" required>
+                <option value="">Select...</option>
+                <option value="TLM">TLM</option>
+                <option value="Mirador">Mirador</option>
+                <option value="Vista">Vista</option>
+                <option value="DCBatch">DCBatch</option>
+              </select>
+              <span class="error-message" id="systemTypeError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="customerName" class="form-label">Customer Name <span class="required">*</span></label>
+              <input type="text" id="customerName" name="customerName" class="form-control" required placeholder="Enter customer name">
+              <span class="error-message" id="customerNameError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="area" class="form-label">Area</label>
+              <input type="text" id="area" name="area" class="form-control" placeholder="Enter area">
+            </div>
+
+            <div class="form-group">
+              <label for="location" class="form-label">Location</label>
+              <input type="text" id="location" name="location" class="form-control" placeholder="Enter location">
+            </div>
+          </section>
+
+          <!-- Chemical Information Section -->
+          <section class="form-section">
+            <h2 class="section-title">Chemical Information</h2>
+            
+            <div class="form-group">
+              <label for="chemicalType" class="form-label">Chemical Type</label>
+              <input type="text" id="chemicalType" name="chemicalType" class="form-control" placeholder="Enter chemical type">
+            </div>
+
+            <div class="form-group">
+              <label for="chemicalName" class="form-label">Chemical Name</label>
+              <input type="text" id="chemicalName" name="chemicalName" class="form-control" placeholder="Enter chemical name">
+            </div>
+
+            <div class="form-group">
+              <label for="chemicalSolubility" class="form-label">Chemical Solubility</label>
+              <select id="chemicalSolubility" name="chemicalSolubility" class="form-control">
+                <option value="">Select...</option>
+                <option value="Oil">Oil</option>
+                <option value="Water">Water</option>
+              </select>
+            </div>
+          </section>
+
+          <!-- Device Information Section -->
+          <section class="form-section">
+            <h2 class="section-title">Device Information</h2>
+            
+            <div class="form-group">
+              <label for="serialNumber" class="form-label">Scan Serial Number or Enter Modem Serial Number &amp; Node ID <span class="required">*</span></label>
+              <div class="input-with-button">
+                <input type="text" id="serialNumber" name="serialNumber" class="form-control" required placeholder="Enter or scan serial number">
+                <button type="button" id="scanBarcodeBtn" class="btn-scan">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="4"></circle>
+                  </svg>
+                  <span>Scan</span>
+                </button>
+              </div>
+              <span class="error-message" id="serialNumberError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="tankType" class="form-label">
+                Tank Type
+                <button type="button" id="manageTankTypesBtn" class="btn-icon" title="Manage Tank Types">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M12 1v6m0 6v6m9-9h-6m-6 0H3"></path>
+                  </svg>
+                </button>
+              </label>
+              <div class="tank-type-wrapper">
+                <input type="text" id="tankTypeInput" class="form-control" placeholder="Type or select tank type" list="tankTypeList">
+                <datalist id="tankTypeList">
+                </datalist>
+                <button type="button" id="tankTypeDropdownBtn" class="btn-dropdown" title="Show all options">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="tankVolume" class="form-label">Tank Volume (gallons)</label>
+              <input type="text" id="tankVolume" name="tankVolume" class="form-control" placeholder="Enter tank volume">
+            </div>
+          </section>
+
+          <!-- Tank Measurements Section -->
+          <section class="form-section">
+            <h2 class="section-title">Tank Measurements</h2>
+            
+            <div class="form-group">
+              <label for="targetRate" class="form-label">Target Rate (if applicable)</label>
+              <input type="number" id="targetRate" name="targetRate" class="form-control" step="0.01" placeholder="0.00">
+            </div>
+
+            <div class="form-group">
+              <label for="ullage" class="form-label">Ullage</label>
+              <input type="number" id="ullage" name="ullage" class="form-control" step="0.01" placeholder="0.00">
+            </div>
+
+            <div class="form-group">
+              <label for="chemicalLevel" class="form-label">Chemical Level</label>
+              <input type="number" id="chemicalLevel" name="chemicalLevel" class="form-control" step="0.01" placeholder="0.00">
+            </div>
+
+            <div class="form-group">
+              <label for="totalTankHeight" class="form-label">
+                Total Tank Height (in)
+                <span class="calculation-status" id="calculationStatus">
+                  <span class="status-icon" id="statusIcon">🧮</span>
+                  <span class="status-text" id="statusText">Auto-calculated</span>
+                </span>
+              </label>
+              <div class="input-with-checkbox">
+                <input type="number" id="totalTankHeight" name="totalTankHeight" class="form-control" step="0.01" placeholder="0.00" readonly>
+                <label class="manual-override-toggle">
+                  <input type="checkbox" id="manualOverride" name="manualOverride">
+                  <span class="toggle-label">Manual Override</span>
+                </label>
+              </div>
+              <span class="field-hint" id="tankHeightHint">Auto-calculated as Ullage + Chemical Level</span>
+            </div>
+          </section>
+
+          <!-- Form Actions -->
+          <div class="form-actions">
+            <button type="button" id="clearBtn" class="btn btn-secondary">Clear Form</button>
+            <button type="submit" id="submitBtn" class="btn btn-primary">Submit</button>
+          </div>
+        </form>
+
+        <!-- Success Message -->
+        <div id="successMessage" class="success-message hidden">
+          <div class="success-content">
+            <svg class="success-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <h3>Entry Submitted Successfully!</h3>
+            <p id="successText">Your device onboarding entry has been recorded.</p>
+            <div class="success-actions">
+              <button type="button" id="submitAnotherBtn" class="btn btn-primary">Submit Another Entry</button>
+              <button type="button" id="viewEntriesBtn" class="btn btn-secondary">View All Entries</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Entries List -->
+        <div id="entriesList" class="entries-list hidden">
+          <div class="entries-header">
+            <h2>Submitted Entries</h2>
+            <button type="button" id="backToFormBtn" class="btn btn-secondary">Back to Form</button>
+          </div>
+          <div id="entriesContainer" class="entries-container"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Tank Type Management Modal -->
+    <div id="tankTypeModal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Manage Tank Types</h3>
+          <button type="button" id="closeTankTypeModalBtn" class="btn-close">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="tank-type-form">
+            <h4>Add Custom Tank Type</h4>
+            <div class="form-group">
+              <input type="text" id="newTankType" class="form-control" placeholder="Enter new tank type">
+            </div>
+            <button type="button" id="addTankTypeBtn" class="btn btn-primary">Add Tank Type</button>
+          </div>
+          <div class="tank-type-list">
+            <h4>Current Tank Types</h4>
+            <div class="type-section">
+              <h5>Predefined Types</h5>
+              <div id="predefinedTypesList" class="types-container"></div>
+            </div>
+            <div class="type-section">
+              <h5>Custom Types</h5>
+              <div id="customTypesList" class="types-container"></div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="closeTankTypeBtn" class="btn btn-secondary">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barcode Scanner Modal -->
+    <div id="scannerModal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Scan Barcode</h3>
+          <button type="button" id="closeScannerBtn" class="btn-close">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p class="scanner-instructions">Position the barcode within the frame</p>
+          <div id="qrReader" class="qr-reader"></div>
+          <div id="scannerStatus" class="scanner-status"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="cancelScanBtn" class="btn btn-secondary">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- External Libraries -->
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <script src="app.js"></script>
+</body>
+</html>
