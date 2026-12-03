@@ -13,7 +13,14 @@ const path = Astro.url.pathname;
 const PRODUCTS = ['/intelligent-pump-controllers/', '/mirador-system/', '/product-vista/', '/products-services/dc-batch/',
   '/products-services/product-mirador-variable-speed/', '/products-services/vista-flush-control-system/',
   '/tank-level-monitoring/', '/smart-systems/', '/dc3-portal/'];
-const group = PRODUCTS.includes(path) ? 'dc3-g-product' : '';
+const bodyClass = ` ${attrs.body.class ?? ''} `;
+const LEGAL = ['/privacy-policy/', '/cookie-policy/'];
+const group = PRODUCTS.includes(path) ? 'dc3-g-product'
+  : LEGAL.includes(path) ? 'dc3-g-legal'
+  : / single-(post|case_studies) /.test(bodyClass) ? 'dc3-g-post'
+  : bodyClass.includes(' page-template ') ? 'dc3-g-page'
+  : /\s(blog|archive)\s/.test(bodyClass) ? 'dc3-g-archive'
+  : '';
 const bodyAttrs = group ? { ...attrs.body, class: `${attrs.body.class ?? ''} dc3-refresh ${group}`.trim() } : attrs.body;
 ---
 <html {...attrs.html}>
