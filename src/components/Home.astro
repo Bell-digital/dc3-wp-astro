@@ -1,0 +1,233 @@
+---
+// Redesigned homepage body. Every line of copy is the live site's homepage text,
+// unchanged; the case study cards reuse the titles and excerpts from /case-studies/.
+// Colours, type and spacing follow the DC3 Control Design System (brand kit).
+const U = '/wp-content/uploads';
+
+const different = [
+  { icon: `${U}/2024/08/Fit-for-purpose-8.png`, title: 'True Automation', text: 'Automation isn’t worth it without verification. The Mirador verifies exactly the amount of fluid being pumped.' },
+  { icon: `${U}/2024/08/Fit-for-purpose-5.png`, title: 'Flexible Integration', text: 'Easily Integrate into SCADA or the Cloud. Easily fit with the method of communication that is needed on your asset.' },
+  { icon: `${U}/2024/08/Fit-for-purpose-9.png`, title: 'Easy Installation', text: 'Designed for the field, installation is streamlined for simplicity where it matters most.' },
+  { icon: `${U}/2024/08/Fit-for-purpose-10.png`, title: 'Use Any Pump', text: 'Don’t want to switch pumps? We don’t want to make you switch. Use any pump, new or existing. Our system allows you to switch/swap equipment as needed.' },
+  { icon: `${U}/2024/08/Fit-for-purpose-11.png`, title: 'Dynamic + Remote Control', text: 'Control your pump and rates remotely. Dynamically dose proportionally based on production variables.' },
+  { icon: `${U}/2024/08/Fit-for-purpose.png`, title: 'Fit-For-Purpose', text: 'With a variety of solutions, rest assured DC3 can provide something fit-for-purpose.' },
+];
+
+const reasons = [
+  'Optimize Rates',
+  'Eliminate Variances',
+  'Confidently Protect Your Assets',
+  'Facilitate Vendor Transparency and Collaboration',
+  'Mitigate Safety & Environmental Risks',
+  'Unlimited Data, Control, and Monitoring 24/7',
+  'Autonomously Dose Chemicals',
+  'Monitor Your Tank Levels/Inventory',
+];
+
+const cases = [
+  { title: 'Efficient Methanol Regulation', href: '/case_studies/efficient-methanol-regulation/', text: 'Optimizing methanol injection processes is pivotal to the success of any oilfield operation. Both over-injection and under-injection can culminate in operational inefficiencies and increased expenses…' },
+  { title: 'H2S Scavenger Control', href: '/case_studies/h2s-scavenger-control/', text: 'H2S – the worst part of any operation. Treating H2S is the most notorious necessary evil in today’s oilfield. Operators want it to go away…' },
+  { title: 'SWD in Auto-Track', href: '/case-studies/swd-in-auto-track/', text: 'Salt Water Disposals (SWD’s) are some of the most varying / fluctuating processes in the oilfield. It is also one of the most critical parts of the…' },
+];
+---
+<main id="main" class="dc3h">
+  <!-- keeps the structured data WordPress printed for this page -->
+  <span class="entry-title rich-snippet-hidden">Home</span><span class="vcard rich-snippet-hidden"><span class="fn"><a href="/author/pamela-dc3/" rel="author">Pamela DC3</a></span></span><span class="updated rich-snippet-hidden">2026-08-26T15:45:54+00:00</span>
+
+  <section class="hero">
+    <img class="hero-img" src={`${U}/2024/08/IMG_2235-1-1200x1600.jpeg`}
+      srcset={`${U}/2024/08/IMG_2235-1-800x1067.jpeg 800w, ${U}/2024/08/IMG_2235-1-1200x1600.jpeg 1200w, ${U}/2024/08/IMG_2235-1-scaled.jpeg 1920w`}
+      sizes="100vw" alt="" fetchpriority="high" width="1200" height="1600" />
+    <div class="wrap hero-inner">
+      <span class="rule rule-short" aria-hidden="true"></span>
+      <h1>OPTIMIZE CHEMICAL INJECTION PROGRAMS</h1>
+      <p class="hero-sub">Technology solutions for any production chemical application</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="/contact-us/get-started/">Get Started</a>
+        <a class="btn btn-ghost" href="/calculate-your-roi/">Calculate Your ROI</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro wrap">
+    <div class="intro-head">
+      <span class="rule" aria-hidden="true"></span>
+      <h2>What we do</h2>
+    </div>
+    <p class="lead">DC3 provides a variety of products and services that modernize and optimize production chemical programs. Our automation solutions deliver the most accurate dosing on the market, reduce/eliminate injection variances, reduce safety and environmental exposure, and protect your critical assets.</p>
+  </section>
+
+  <section class="different">
+    <div class="wrap">
+      <span class="rule" aria-hidden="true"></span>
+      <h2>WHAT MAKES US DIFFERENT?</h2>
+      <p class="kicker">THE ONLY TRUE UNIVERSAL SOLUTION</p>
+      <ul class="cards">
+        {different.map((d) => (
+          <li class="card">
+            <img src={d.icon} alt="" width="56" height="60" loading="lazy" />
+            <h3>{d.title}</h3>
+            <p>{d.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="roi">
+    <div class="wrap roi-inner">
+      <div>
+        <h2>FAST ROI:</h2>
+        <p class="roi-text">Typical return on investment is seen anywhere from <strong>3 days to 3 months</strong>.</p>
+      </div>
+      <a class="btn btn-primary btn-lg" href="/calculate-your-roi/">Calculate Your ROI</a>
+    </div>
+  </section>
+
+  <section class="why wrap">
+    <div class="why-photo">
+      <img src={`${U}/2024/07/IMG_2243_1-768x1024.jpg`} alt="" width="768" height="1024" loading="lazy" />
+    </div>
+    <div class="why-body">
+      <span class="rule" aria-hidden="true"></span>
+      <h2>Why automate?</h2>
+      <ul class="checks">
+        {reasons.map((r) => (
+          <li>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#15AECE" /><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span>{r}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="apps">
+    <div class="wrap">
+      <div class="apps-head">
+        <div>
+          <span class="rule" aria-hidden="true"></span>
+          <h2>Applications</h2>
+          <p>DCiii’s Products work on all oilfield chemical injection applications. Read some recent case studies to learn more about how DC3 has helped various end-users achieve best-in-class automated chemical programs.</p>
+        </div>
+        <a class="btn btn-outline" href="/case-studies/">Case Studies</a>
+      </div>
+      <ul class="cases">
+        {cases.map((c) => (
+          <li class="case">
+            <h3><a href={c.href}>{c.title}</a></h3>
+            <p>{c.text}</p>
+            <span class="more" aria-hidden="true">Read More</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</main>
+
+<style is:global>
+  @font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/source-sans-3-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 600; font-display: swap; src: url(/fonts/source-sans-3-latin-600-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/source-sans-3-latin-700-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 900; font-display: swap; src: url(/fonts/source-sans-3-latin-900-normal.woff2) format("woff2"); }
+
+  #main.dc3h {
+    --navy: #034173; --cyan: #15AECE; --ghost: #F5F6F7; --ink: #1a1f24; --muted: #4b5560;
+    --gradient: linear-gradient(90deg, #15AECE 0%, #034173 100%);
+    --radius: 8px; --shadow: 0 1px 2px rgba(3,65,115,.06), 0 4px 16px rgba(3,65,115,.08);
+    --ease: cubic-bezier(.2,0,0,1);
+    padding: 0; margin: 0; font-family: "Source Sans 3", "Source Sans Pro", "Segoe UI", Roboto, sans-serif;
+    color: var(--ink); font-size: 17px; line-height: 1.55; background: #fff;
+  }
+  #main.dc3h *, #main.dc3h *::before, #main.dc3h *::after { box-sizing: border-box; }
+  #main.dc3h .wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
+  #main.dc3h h1, #main.dc3h h2, #main.dc3h h3 { font-family: inherit; margin: 0; }
+  #main.dc3h h2 { color: var(--navy); font-weight: 900; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; letter-spacing: .02em; text-transform: uppercase; }
+  #main.dc3h h3 { color: var(--navy); font-weight: 700; font-size: 20px; line-height: 1.3; }
+  #main.dc3h p { margin: 0; color: var(--muted); }
+  #main.dc3h ul { list-style: none; margin: 0; padding: 0; }
+  #main.dc3h .rule { display: block; width: 100%; max-width: 120px; height: 4px; border-radius: 2px; background: var(--gradient); margin-bottom: 18px; }
+
+  /* buttons */
+  #main.dc3h .btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+  #main.dc3h .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 26px; border-radius: 6px; font-weight: 700; font-size: 16px; letter-spacing: .02em; text-decoration: none; transition: background-color .15s var(--ease), color .15s var(--ease), border-color .15s var(--ease); border: 2px solid transparent; white-space: nowrap; }
+  #main.dc3h .btn-primary { background: var(--cyan); color: #fff; }
+  #main.dc3h .btn-primary:hover { background: #1195b1; color: #fff; }
+  #main.dc3h .btn-ghost { border-color: rgba(255,255,255,.85); color: #fff; }
+  #main.dc3h .btn-ghost:hover { background: #fff; color: var(--navy); }
+  #main.dc3h .btn-outline { border-color: var(--navy); color: var(--navy); }
+  #main.dc3h .btn-outline:hover { background: var(--navy); color: #fff; }
+  #main.dc3h .btn-lg { min-height: 56px; padding: 14px 32px; font-size: 17px; }
+  #main.dc3h .btn:focus-visible, #main.dc3h a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+
+  /* hero */
+  #main.dc3h .hero { position: relative; isolation: isolate; overflow: hidden; min-height: clamp(460px, 68vh, 640px); display: flex; align-items: center; background: #0c1c2c; }
+  #main.dc3h .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; z-index: -2; }
+  #main.dc3h .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(3,30,55,.92) 0%, rgba(3,40,72,.78) 42%, rgba(3,40,72,.25) 100%); }
+  #main.dc3h .hero-inner { padding-top: 72px; padding-bottom: 72px; }
+  #main.dc3h .hero h1 { color: #fff; font-weight: 900; font-size: clamp(40px, 5.6vw, 72px); line-height: 1.02; letter-spacing: .02em; max-width: 12ch; }
+  #main.dc3h .hero-sub { color: #7fd8ec; font-weight: 600; font-size: clamp(19px, 2vw, 24px); line-height: 1.35; margin-top: 20px; max-width: 30ch; }
+
+  /* intro */
+  #main.dc3h .intro { display: grid; grid-template-columns: minmax(200px, 1fr) 2fr; gap: 48px; align-items: start; padding-top: 88px; padding-bottom: 88px; }
+  #main.dc3h .lead { font-size: clamp(19px, 1.7vw, 22px); line-height: 1.6; color: var(--ink); }
+
+  /* what makes us different */
+  #main.dc3h .different { background: var(--ghost); padding: 88px 0; }
+  #main.dc3h .kicker { color: var(--cyan); font-weight: 700; letter-spacing: .08em; font-size: 15px; margin-top: 12px; }
+  #main.dc3h .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 44px; }
+  #main.dc3h .card { background: #fff; border: 1px solid rgba(171,171,171,.3); border-radius: var(--radius); padding: 32px 28px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; }
+  #main.dc3h .card img { width: 56px; height: auto; margin-bottom: 6px; }
+  #main.dc3h .card p { font-size: 16px; }
+
+  /* ROI band */
+  #main.dc3h .roi { background: var(--navy); position: relative; }
+  #main.dc3h .roi::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--gradient); }
+  #main.dc3h .roi-inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-top: 64px; padding-bottom: 64px; }
+  #main.dc3h .roi h2 { color: #fff; }
+  #main.dc3h .roi-text { color: rgba(255,255,255,.88); font-size: clamp(20px, 2.2vw, 26px); margin-top: 10px; line-height: 1.4; }
+  #main.dc3h .roi-text strong { color: #fff; font-weight: 900; font-size: 1.35em; white-space: nowrap; }
+
+  /* why automate */
+  #main.dc3h .why { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; padding-top: 96px; padding-bottom: 96px; }
+  #main.dc3h .why-photo img { width: 100%; height: 100%; max-height: 520px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); display: block; }
+  #main.dc3h .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 32px; margin-top: 32px; }
+  #main.dc3h .checks li { display: flex; gap: 12px; align-items: flex-start; font-weight: 600; color: var(--navy); font-size: 17px; line-height: 1.35; }
+  #main.dc3h .checks svg { flex: none; margin-top: 1px; }
+
+  /* applications */
+  #main.dc3h .apps { background: var(--ghost); padding: 88px 0 96px; }
+  #main.dc3h .apps-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
+  #main.dc3h .apps-head p { margin-top: 18px; max-width: 62ch; font-size: 18px; }
+  #main.dc3h .cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+  #main.dc3h .case { position: relative; background: #fff; border-radius: var(--radius); border: 1px solid rgba(171,171,171,.3); border-top: 4px solid var(--cyan); padding: 28px; display: flex; flex-direction: column; gap: 12px; transition: box-shadow .15s var(--ease), transform .15s var(--ease); }
+  #main.dc3h .case:hover { box-shadow: 0 8px 24px rgba(3,65,115,.14); transform: translateY(-2px); }
+  #main.dc3h .case h3 a { color: var(--navy); text-decoration: none; }
+  #main.dc3h .case h3 a::after { content: ""; position: absolute; inset: 0; }
+  #main.dc3h .case p { font-size: 16px; flex: 1; }
+  #main.dc3h .more { color: var(--cyan); font-weight: 700; font-size: 15px; }
+  #main.dc3h .more::after { content: " →"; }
+
+  /* cookie banner: corner card instead of a full-width bar (homepage) */
+  @media (min-width: 768px) {
+    .cky-consent-container.cky-banner-bottom { left: 24px !important; right: auto !important; bottom: 24px !important; width: 440px !important; max-width: calc(100vw - 48px); }
+    .cky-consent-container .cky-consent-bar { border-radius: 10px !important; box-shadow: 0 8px 32px rgba(3,65,115,.2) !important; }
+    .cky-consent-container .cky-notice-group { flex-direction: column !important; align-items: stretch !important; }
+    .cky-consent-container .cky-notice-btn-wrapper { margin: 16px 0 0 !important; }
+  }
+
+  @media (max-width: 960px) {
+    #main.dc3h .intro, #main.dc3h .why { grid-template-columns: 1fr; gap: 28px; padding-top: 64px; padding-bottom: 64px; }
+    #main.dc3h .cards, #main.dc3h .cases { grid-template-columns: 1fr 1fr; }
+    #main.dc3h .roi-inner, #main.dc3h .apps-head { flex-direction: column; align-items: flex-start; }
+    #main.dc3h .why-photo img { max-height: 380px; aspect-ratio: 16 / 10; }
+  }
+  @media (max-width: 640px) {
+    #main.dc3h .wrap { padding-left: 20px; padding-right: 20px; }
+    #main.dc3h .cards, #main.dc3h .cases, #main.dc3h .checks { grid-template-columns: 1fr; }
+    #main.dc3h .different, #main.dc3h .apps { padding: 64px 0; }
+    #main.dc3h .hero::after { background: linear-gradient(180deg, rgba(3,30,55,.55) 0%, rgba(3,30,55,.9) 100%); }
+    #main.dc3h .btns .btn { flex: 1 1 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { #main.dc3h * { transition: none !important; } }
+</style>

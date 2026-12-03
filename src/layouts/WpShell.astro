@@ -1,0 +1,19 @@
+---
+// Like WpPage, but lets a page replace the WordPress <main> with an Astro component.
+// `before` / `after` are the snapshot HTML around <main> (header, footer, scripts).
+interface Props {
+  attrs: { html: Record<string, string>; body: Record<string, string> };
+  head: string;
+  before: string;
+  after: string;
+}
+const { attrs, head, before, after } = Astro.props;
+---
+<html {...attrs.html}>
+  <head><Fragment set:html={head} /><slot name="head" /></head>
+  <body {...attrs.body}>
+    <Fragment set:html={before} />
+    <slot />
+    <Fragment set:html={after} />
+  </body>
+</html>

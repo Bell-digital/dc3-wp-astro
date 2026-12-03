@@ -146,6 +146,9 @@ def main():
             pdir, pfile = os.path.join(ROOT, 'src', 'pages', rel), 'index.astro'
             depth = '../' * (len(rel.split('/')) + 1 if rel else 1)
         os.makedirs(pdir, exist_ok=True)
+        if rel == '':  # homepage is hand-built (src/components/Home.astro); keep it
+            print('page / (kept hand-built index.astro)')
+            continue
         open(os.path.join(pdir, pfile), 'w').write(
             "---\n"
             f"import WpPage from '{depth}layouts/WpPage.astro';\n"
