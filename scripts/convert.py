@@ -116,7 +116,7 @@ def convert_forms(body):
 def main():
     pages = []
     for dirpath, _, files in os.walk(SRC):
-        if 'index.html' in files and '/wp-' not in dirpath:
+        if 'index.html' in files and '/wp-' not in dirpath and not dirpath.endswith('/onboarding'):  # onboarding is a standalone app (public/onboarding/)
             rel = os.path.relpath(dirpath, SRC)
             pages.append('' if rel == '.' else rel)
     pages.sort()
