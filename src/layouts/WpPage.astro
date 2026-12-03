@@ -1,0 +1,14 @@
+---
+// Renders one page of the WordPress snapshot exactly as captured.
+// head/body are the cleaned HTML from src/wp/<slug>/; attrs are the original <html>/<body> attributes.
+interface Props {
+  attrs: { html: Record<string, string>; body: Record<string, string> };
+  head: string;
+  body: string;
+}
+const { attrs, head, body } = Astro.props;
+---
+<html {...attrs.html}>
+  <head><Fragment set:html={head} /></head>
+  <body {...attrs.body}><Fragment set:html={body} /></body>
+</html>

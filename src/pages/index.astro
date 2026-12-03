@@ -1,0 +1,7 @@
+---
+import WpPage from '../layouts/WpPage.astro';
+import head from '../wp/home/head.html?raw';
+import body from '../wp/home/body.html?raw';
+import attrs from '../wp/home/attrs.json';
+---
+<WpPage attrs={attrs} head={head} body={body} />

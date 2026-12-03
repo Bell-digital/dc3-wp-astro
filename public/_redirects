@@ -1,0 +1,26 @@
+# Redirects carried over from the WordPress site (Rank Math / WordPress 301s found while crawling).
+# Cloudflare matches exact paths, so each rule is listed with and without the trailing slash.
+/case-study/advanced-adoption  /case-studies/  301
+/case-study/advanced-adoption/  /case-studies/  301
+/case-study/csp-rollout  /case_studies/csp-rollout/  301
+/case-study/csp-rollout/  /case_studies/csp-rollout/  301
+/case-study/modular-multipoint  /case_studies/modular-multipoint/  301
+/case-study/modular-multipoint/  /case_studies/modular-multipoint/  301
+/case-study/swd-in-auto-track  /case-studies/swd-in-auto-track/  301
+/case-study/swd-in-auto-track/  /case-studies/swd-in-auto-track/  301
+/contact  /contact-us/  301
+/contact/  /contact-us/  301
+/get-started  /contact-us/get-started/  301
+/get-started/  /contact-us/get-started/  301
+/product-mirador-variable-speed  /products-services/product-mirador-variable-speed/  301
+/product-mirador-variable-speed/  /products-services/product-mirador-variable-speed/  301
+/products-services/mirador-system  /mirador-system/  301
+/products-services/mirador-system/  /mirador-system/  301
+/products-services/tank-level-monitoring  /tank-level-monitoring/  301
+/products-services/tank-level-monitoring/  /tank-level-monitoring/  301
+/vista-flush-control-system  /products-services/vista-flush-control-system/  301
+/vista-flush-control-system/  /products-services/vista-flush-control-system/  301
+
+# WordPress feeds
+/feed  /insights/  301
+/feed/  /insights/  301
